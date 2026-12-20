@@ -9,3 +9,7 @@ run_worker_first = true
 
 [vars]
 ADMIN_PASS = "nhanmyadmin"
+
+[[kv_namespaces]]
+binding = "WEDDING_KV"
+id = "8ea1876805084a1182d36fc5b28fc82c"
