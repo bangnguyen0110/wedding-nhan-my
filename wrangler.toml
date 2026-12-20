@@ -8,4 +8,4 @@ binding = "ASSETS"
 run_worker_first = true
 
 [vars]
-ADMIN_PASS = "admin123"
+ADMIN_PASS = "nhanmyadmin"
