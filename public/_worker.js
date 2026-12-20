@@ -23,7 +23,7 @@ export default {
 
     if (pathname === "/api/auth") {
       if (request.method !== "POST") return jsonResponse({ ok: false, error: "Method Not Allowed" }, 405);
-      const expectedPass = env.ADMIN_PASS || "admin123";
+      const expectedPass = env.ADMIN_PASS || "nhanmyadmin";
       if ((request.headers.get("X-Admin-Pass") || "") !== expectedPass) return jsonResponse({ ok: false, error: "Sai mật khẩu" }, 401);
       return jsonResponse({ ok: true, cloudEnabled: Boolean(env.WEDDING_KV) });
     }
@@ -35,7 +35,7 @@ export default {
         return jsonResponse({ ok: true, cloudEnabled: true, data: data || null });
       }
       if (request.method === "POST") {
-        const expectedPass = env.ADMIN_PASS || "admin123";
+        const expectedPass = env.ADMIN_PASS || "nhanmyadmin";
         if ((request.headers.get("X-Admin-Pass") || "") !== expectedPass) return jsonResponse({ ok: false, error: "Sai mật khẩu ADMIN_PASS" }, 401);
         if (!env.WEDDING_KV) return jsonResponse({ ok: false, error: "Chưa gắn KV Namespace WEDDING_KV" }, 503);
         const body = await request.json();
