@@ -1,0 +1,14 @@
+{
+  "name": "wedding-nhan-my",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page thiệp cưới sang trọng chạy trên Cloudflare Workers",
+  "scripts": {
+    "dev": "wrangler dev --port 8788",
+    "start": "wrangler dev --port 8788",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
