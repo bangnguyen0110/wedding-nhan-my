@@ -4534,6 +4534,7 @@
           const radio = document.querySelector('input[name="music-source"][value="custom"]');
           if (radio) radio.checked = true;
           customAudioBox.classList.remove('hidden');
+          consecutiveAudioErrors = 0;
           currentTrackIdx = draftState.playlist.length - added;
           markDraftChanged();
           renderPlaylistManager();
@@ -4652,6 +4653,7 @@
       let autoUnlockArmed = false;
       let isAudioStarting = false;
       let lastUnlockAttemptAt = 0;
+      let consecutiveAudioErrors = 0;
 
       // Chuẩn bị sẵn đường dẫn nhạc trước khi khách chạm để iPhone / iPad / Android phát đồng bộ ngay lập tức
       function primeAudioElement() {
@@ -4795,6 +4797,7 @@
       }
 
       function playNextInPlaylist() {
+        consecutiveAudioErrors = 0;
         const st = getViewState();
         const pl = st.playlist || [];
         if (st.musicMode !== 'custom' || pl.length === 0) return;
@@ -4865,6 +4868,7 @@
 
       // Đồng bộ trạng thái đĩa nhạc & tự khôi phục nếu bị OS/video ngắt quãng ngoài ý muốn
       customAudioEl.addEventListener('playing', () => {
+        consecutiveAudioErrors = 0;
         isAudioStarting = false;
         isMusicPlaying = true;
         disarmAutoMusicUnlock();
@@ -4882,18 +4886,33 @@
         isAudioStarting = false;
         const st = getViewState();
         const pl = st.playlist || [];
-        if (st.musicMode === 'custom' && pl.length > 1) {
+        if (st.musicMode !== 'custom' || pl.length === 0) return;
+
+        consecutiveAudioErrors++;
+        if (pl.length > 1 && consecutiveAudioErrors < pl.length) {
+          // Thử bài kế tiếp trong danh sách (tối đa 1 vòng, không lặp vô hạn)
           currentTrackIdx = (currentTrackIdx + 1) % pl.length;
           startMusic(true, { silent: true });
-        } else if (!userPausedMusic && currentRoute.type !== 'admin' && typeof Tone !== 'undefined') {
-          // Dự phòng phát giai điệu Piano Young and Beautiful nếu link MP3 lỗi
+          return;
+        }
+
+        // Toàn bộ bài MP3 hiện tại không tải được (thường do file cũ trước khi đổi _worker.js) -> dừng lặp
+        isMusicPlaying = false;
+        updateMusicDockUI();
+
+        if (currentRoute.type === 'admin') {
+          showToast('File MP3 cũ không còn trên máy chủ — hãy vào "Nhạc, Map & Ngày" xóa bài cũ, tải lại MP3 rồi Xuất bản!');
+        } else if (!userPausedMusic && typeof Tone !== 'undefined') {
+          // Dự phòng phát giai điệu Piano Young and Beautiful cho khách thay vì im lặng nhảy bài liên tục
           try {
             Tone.start().then(() => {
               if (Tone.context && Tone.context.state === 'running') {
                 initToneArrangement();
                 Tone.Transport.start();
                 isMusicPlaying = true;
-                updateMusicDockUI();
+                musicLabel.textContent = 'Young and Beautiful • Piano';
+                discIcon.classList.remove('paused-spin');
+                btnMusic.classList.add('music-pulse');
               }
             }).catch(() => {});
           } catch (e) {}
@@ -4918,7 +4937,8 @@
           pauseMusic(true);
           showToast('Đã tạm dừng nhạc nền');
         } else {
-          startMusic(false);
+          consecutiveAudioErrors = 0;
+          startMusic(true);
           showToast('Đang phát nhạc nền');
         }
       });
