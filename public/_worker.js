@@ -41,20 +41,31 @@ function prettifySlug(slug) {
     .join(" ");
 }
 
+// Chuẩn hóa MIME cho Audio (iPhone/iPad), Video (MP4/WebM) và Ảnh Thumb (JPG/PNG/WEBP)
+function normalizeMimeType(mime, fallbackMime) {
+  const m = String(mime || "").toLowerCase().split(";")[0].trim();
+  if (!m || m === "application/octet-stream") return fallbackMime || "application/octet-stream";
+  if (m === "audio/mp3" || m === "audio/x-mp3" || m === "audio/mpeg3" || m === "audio/x-mpeg") return "audio/mpeg";
+  if (m === "audio/x-m4a" || m === "audio/m4a" || m === "audio/aac") return "audio/mp4";
+  if (m === "audio/x-wav" || m === "audio/wave") return "audio/wav";
+  if (m === "video/quicktime" || m === "video/x-m4v") return "video/mp4";
+  if (m === "image/jpg") return "image/jpeg";
+  return m;
+}
+
 function detectMimeType(fileType, filename) {
-  const ft = String(fileType || "").toLowerCase().trim();
   const fn = String(filename || "").toLowerCase().trim();
-  if (ft && ft !== "application/octet-stream") {
-    if (ft === "video/quicktime") return "video/mp4";
-    return ft;
-  }
-  if (fn.endsWith(".mp4") || fn.endsWith(".m4v") || fn.endsWith(".mov")) return "video/mp4";
-  if (fn.endsWith(".webm")) return "video/webm";
-  if (fn.endsWith(".ogg") || fn.endsWith(".ogv")) return "video/ogg";
-  if (fn.endsWith(".mp3")) return "audio/mpeg";
-  if (fn.endsWith(".m4a")) return "audio/mp4";
-  if (fn.endsWith(".wav")) return "audio/wav";
-  return "application/octet-stream";
+  let byExt = "";
+  if (fn.endsWith(".jpg") || fn.endsWith(".jpeg")) byExt = "image/jpeg";
+  else if (fn.endsWith(".png")) byExt = "image/png";
+  else if (fn.endsWith(".webp")) byExt = "image/webp";
+  else if (fn.endsWith(".mp4") || fn.endsWith(".m4v") || fn.endsWith(".mov")) byExt = "video/mp4";
+  else if (fn.endsWith(".webm")) byExt = "video/webm";
+  else if (fn.endsWith(".ogg") || fn.endsWith(".ogv")) byExt = "video/ogg";
+  else if (fn.endsWith(".mp3")) byExt = "audio/mpeg";
+  else if (fn.endsWith(".m4a")) byExt = "audio/mp4";
+  else if (fn.endsWith(".wav")) byExt = "audio/wav";
+  return normalizeMimeType(fileType, byExt || "application/octet-stream");
 }
 
 function base64ToUint8Array(b64) {
@@ -65,11 +76,9 @@ function base64ToUint8Array(b64) {
   return out;
 }
 
-// Tự giải mã nếu file âm thanh/video cũ trong KV từng được lưu dạng Data URL (data:audio/...) hoặc JSON base64
 function normalizeStoredBinary(arrayBuffer, fallbackMime) {
   const bytes = new Uint8Array(arrayBuffer);
   if (bytes.length > 16) {
-    // Kiểm tra xem đầu dữ liệu có phải chuỗi "data:" hoặc "{" hay không
     const head = String.fromCharCode(...bytes.slice(0, Math.min(32, bytes.length)));
     if (head.startsWith("data:")) {
       try {
@@ -77,7 +86,10 @@ function normalizeStoredBinary(arrayBuffer, fallbackMime) {
         const comma = text.indexOf(",");
         if (comma !== -1) {
           const mimePart = text.slice(5, comma).split(";")[0].trim() || fallbackMime;
-          return { buffer: base64ToUint8Array(text.slice(comma + 1)).buffer, mime: mimePart };
+          return {
+            buffer: base64ToUint8Array(text.slice(comma + 1)).buffer,
+            mime: normalizeMimeType(mimePart, fallbackMime)
+          };
         }
       } catch (e) {}
     } else if (head.trimStart().startsWith("{")) {
@@ -88,21 +100,21 @@ function normalizeStoredBinary(arrayBuffer, fallbackMime) {
         if (typeof rawB64 === "string" && rawB64.length > 32) {
           const comma = rawB64.indexOf(",");
           const payload = rawB64.startsWith("data:") && comma !== -1 ? rawB64.slice(comma + 1) : rawB64;
-          const mime = obj.mime || obj.type || obj.contentType || fallbackMime;
+          const mime = normalizeMimeType(obj.mime || obj.type || obj.contentType, fallbackMime);
           return { buffer: base64ToUint8Array(payload).buffer, mime };
         }
       } catch (e) {}
     }
   }
-  return { buffer: arrayBuffer, mime: fallbackMime };
+  return { buffer: arrayBuffer, mime: normalizeMimeType(fallbackMime, fallbackMime) };
 }
 
 async function fetchMediaFromKV(kv, rawId) {
   const id = String(rawId || "").replace(/[^a-zA-Z0-9_.:-]/g, "");
   if (!id) return null;
   const candidates = [id];
-  if (!id.startsWith("audio:") && !id.startsWith("video_")) candidates.push("audio:" + id);
-  if (!id.startsWith("audio_") && !id.startsWith("video_")) candidates.push("audio_" + id);
+  if (!id.startsWith("audio:") && !id.startsWith("video_") && !id.startsWith("thumb_")) candidates.push("audio:" + id);
+  if (!id.startsWith("audio_") && !id.startsWith("video_") && !id.startsWith("thumb_")) candidates.push("audio_" + id);
   if (!id.startsWith("media:")) candidates.push("media:" + id);
   if (!id.startsWith("mp3:")) candidates.push("mp3:" + id);
 
@@ -113,6 +125,21 @@ async function fetchMediaFromKV(kv, rawId) {
     }
   }
   return null;
+}
+
+function resolveOgImageUrl(rawImg, origin) {
+  const s = String(rawImg || "").trim();
+  if (!s || s.startsWith("data:") || s.startsWith("blob:")) return "";
+  if (/^https?:\/\//i.test(s)) return s;
+  if (s.startsWith("/")) return origin + s;
+  return "";
+}
+
+function guessImageMimeFromUrl(imgUrl) {
+  const u = String(imgUrl || "").toLowerCase().split("?")[0];
+  if (u.endsWith(".png")) return "image/png";
+  if (u.endsWith(".webp")) return "image/webp";
+  return "image/jpeg";
 }
 
 export default {
@@ -136,7 +163,7 @@ export default {
       return jsonResponse({ ok: false, error: "Method Not Allowed" }, 405);
     }
 
-    // 2. Upload Media API (MP3 & Video MP4/WebM tối đa 24MB lên Cloudflare KV)
+    // 2. Upload Media API (hỗ trợ Ảnh Thumb JPG/PNG/WEBP, MP3 & Video MP4/WebM tối đa 24MB lên Cloudflare KV)
     if (pathname === "/api/audio" && request.method === "POST") {
       if (!env.WEDDING_KV) return jsonResponse({ ok: false, error: "Chưa gắn KV Namespace WEDDING_KV" }, 503);
       const form = await request.formData();
@@ -150,15 +177,22 @@ export default {
       }
       const bytes = await file.arrayBuffer();
       const mime = detectMimeType(file.type, rawName);
-      const prefix = mime.startsWith("video/") ? "video_" : "audio_";
-      const id = prefix + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      let prefix = "audio_";
+      let ext = "";
+      if (mime.startsWith("image/")) {
+        prefix = "thumb_";
+        ext = mime === "image/png" ? ".png" : mime === "image/webp" ? ".webp" : ".jpg";
+      } else if (mime.startsWith("video/")) {
+        prefix = "video_";
+      }
+      const id = prefix + Date.now() + "_" + Math.random().toString(36).slice(2, 8) + ext;
       await env.WEDDING_KV.put(id, bytes, {
         metadata: { mime, size: bytes.byteLength, name: String(rawName).slice(0, 120) }
       });
       return jsonResponse({ ok: true, id, mime, url: "/api/audio/" + id });
     }
 
-    // 3. Stream Media API — hỗ trợ CẢ /api/audio/<id> LẪN /api/audio?id=<id> (tương thích bản cũ)
+    // 3. Stream Media API — hỗ trợ Ảnh Thumb, Audio (iPhone/iPad Range 206) và Video MP4
     const isMediaGet =
       (request.method === "GET" || request.method === "HEAD") &&
       (pathname.startsWith("/api/audio/") || (pathname === "/api/audio" && url.searchParams.has("id")));
@@ -172,18 +206,24 @@ export default {
       if (!found) return new Response("Media not found", { status: 404 });
 
       const metaMime = found.metadata && (found.metadata.mime || found.metadata.contentType || found.metadata.type);
-      const fallbackMime = found.id.startsWith("video_") ? "video/mp4" : "audio/mpeg";
-      const initialMime = (metaMime && metaMime !== "application/octet-stream") ? metaMime : fallbackMime;
+      let fallbackMime = "audio/mpeg";
+      if (found.id.startsWith("thumb_") || /\.(jpe?g|png|webp)$/i.test(found.id)) {
+        fallbackMime = guessImageMimeFromUrl(found.id);
+      } else if (found.id.startsWith("video_")) {
+        fallbackMime = "video/mp4";
+      }
+      const initialMime = normalizeMimeType(metaMime, fallbackMime);
       const normalized = normalizeStoredBinary(found.value, initialMime);
 
       const value = normalized.buffer;
-      const mime = normalized.mime;
+      const mime = normalizeMimeType(normalized.mime, fallbackMime);
       const total = value.byteLength;
       const baseHeaders = {
         "Content-Type": mime,
         "Accept-Ranges": "bytes",
         "Cache-Control": "public, max-age=31536000, immutable",
-        "Access-Control-Allow-Origin": "*"
+        "Access-Control-Allow-Origin": "*",
+        "X-Content-Type-Options": "nosniff"
       };
 
       if (request.method === "HEAD") {
@@ -264,12 +304,14 @@ export default {
         publishedConfig = await env.WEDDING_KV.get(CONFIG_KV_KEY, "json");
       } catch (e) {}
     }
-    if (publishedConfig) {
-      const safeJson = JSON.stringify(publishedConfig).replace(/<\//g, "<\\/");
-      html = html.replace("</head>", `<script>window.__CLOUD_PUBLISHED_CONFIG__=${safeJson};</script>\n</head>`);
-    }
 
-    // Cá nhân hóa tiêu đề & thẻ Open Graph cho link /[ten-khach-moi]
+    // 6. Server-side inject Open Graph & Twitter Large Image Card (hiện ảnh thumb to 1200×630 trên Zalo, Facebook, Messenger, Telegram)
+    const seo = (publishedConfig && publishedConfig.seo) || {};
+    const baseTitle = seo.title || "Thiệp Mời Đám Cưới Nhân & Mi";
+    const baseDesc = seo.description || "Trân trọng kính mời Quý Khách đến chung vui và chúc phúc trong ngày trọng đại của gia đình chúng tôi.";
+    let finalTitle = baseTitle;
+    let finalDesc = baseDesc;
+
     const cleanPath = pathname.replace(/^\/+|\/+$/g, "");
     if (cleanPath && cleanPath.toLowerCase() !== "adminne" && !cleanPath.includes("/")) {
       let slug = cleanPath;
@@ -277,12 +319,51 @@ export default {
       const g = publishedConfig?.guests?.[slug];
       const guestName = g?.name || prettifySlug(slug);
       const salutation = g?.salutation || "Trân trọng kính mời";
-      const customTitle = escapeHtml(`Thiệp Cưới — ${salutation} ${guestName}`);
-      const customDesc = escapeHtml(`${salutation} ${guestName} đến chung vui và chúc phúc trong ngày thành hôn của chúng tôi.`);
-      html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${customTitle}</title>`);
-      html = html.replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${customTitle}" />`);
-      html = html.replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${customDesc}" />`);
+      finalTitle = `${salutation} ${guestName} — ${baseTitle}`;
+      finalDesc = `${salutation} ${guestName} đến chung vui và chúc phúc trong ngày thành hôn của chúng tôi.`;
     }
+
+    const ogImageUrl = resolveOgImageUrl(seo.image, url.origin);
+    const ogImageMime = guessImageMimeFromUrl(ogImageUrl);
+    const safeTitle = escapeHtml(finalTitle);
+    const safeDesc = escapeHtml(finalDesc);
+    const safePageUrl = escapeHtml(url.href);
+
+    // Gỡ bỏ các thẻ OG/Twitter/description cũ để thay thế đồng nhất, tránh trùng lặp thẻ khiến Zalo/FB đọc sai
+    html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`);
+    html = html.replace(/<meta\s+name="(?:description|twitter:[^"]+)"[^>]*>\s*/gi, "");
+    html = html.replace(/<meta\s+property="og:[^"]+"[^>]*>\s*/gi, "");
+
+    const metaTags = [
+      `<meta name="description" content="${safeDesc}">`,
+      `<meta property="og:type" content="website">`,
+      `<meta property="og:url" content="${safePageUrl}">`,
+      `<meta property="og:site_name" content="${escapeHtml(baseTitle)}">`,
+      `<meta property="og:title" content="${safeTitle}">`,
+      `<meta property="og:description" content="${safeDesc}">`,
+      `<meta name="twitter:card" content="summary_large_image">`,
+      `<meta name="twitter:title" content="${safeTitle}">`,
+      `<meta name="twitter:description" content="${safeDesc}">`
+    ];
+
+    if (ogImageUrl) {
+      const safeImg = escapeHtml(ogImageUrl);
+      metaTags.push(
+        `<meta property="og:image" content="${safeImg}">`,
+        `<meta property="og:image:secure_url" content="${safeImg}">`,
+        `<meta property="og:image:type" content="${ogImageMime}">`,
+        `<meta property="og:image:width" content="1200">`,
+        `<meta property="og:image:height" content="630">`,
+        `<meta property="og:image:alt" content="${safeTitle}">`,
+        `<meta name="twitter:image" content="${safeImg}">`
+      );
+    }
+
+    const configScript = publishedConfig
+      ? `<script>window.__CLOUD_PUBLISHED_CONFIG__=${JSON.stringify(publishedConfig).replace(/<\//g, "<\\/")};</script>\n`
+      : "";
+
+    html = html.replace("</head>", `${metaTags.join("\n  ")}\n${configScript}</head>`);
 
     return new Response(html, {
       status: 200,
