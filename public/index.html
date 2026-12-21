@@ -3057,12 +3057,39 @@
       let tempVideoUrl = '';
       let tempVideoName = '';
 
+      const resolvedMediaBlobCache = new Map();
+
+      function resolvePlayableMediaUrl(rawUrl) {
+        if (!rawUrl || typeof rawUrl !== 'string') return '';
+        if (!rawUrl.startsWith('data:')) return rawUrl;
+        if (resolvedMediaBlobCache.has(rawUrl)) return resolvedMediaBlobCache.get(rawUrl);
+        try {
+          const commaIdx = rawUrl.indexOf(',');
+          if (commaIdx === -1) return rawUrl;
+          const header = rawUrl.slice(5, commaIdx);
+          const mime = (header.split(';')[0] || 'video/mp4').trim();
+          const b64 = rawUrl.slice(commaIdx + 1);
+          const binStr = atob(b64);
+          const len = binStr.length;
+          const bytes = new Uint8Array(len);
+          for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
+          const blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+          resolvedMediaBlobCache.set(rawUrl, blobUrl);
+          return blobUrl;
+        } catch (e) {
+          return rawUrl;
+        }
+      }
+
       function forcePlayMutedVideo(v) {
         if (!v || !v.getAttribute('src')) return;
         v.muted = true;
         v.defaultMuted = true;
         v.loop = true;
         v.playsInline = true;
+        v.setAttribute('muted', '');
+        v.setAttribute('playsinline', '');
+        v.setAttribute('webkit-playsinline', '');
         v.controls = false;
         v.removeAttribute('controls');
         try {
@@ -3084,6 +3111,7 @@
         const vid = (state && state.video) || { url: '', name: '', ratio: '16-9' };
         const hasVideo = Boolean(vid.url && vid.url.trim());
         const ratioClass = 'ratio-' + (vid.ratio || '16-9');
+        const playableUrl = hasVideo ? resolvePlayableMediaUrl(vid.url) : '';
 
         ['royal', 'editorial'].forEach((tpl) => {
           const sec = document.querySelector(`[data-video-section="${tpl}"]`);
@@ -3108,7 +3136,7 @@
           if (hasVideo) {
             if (videoEl.getAttribute('data-vsrc') !== vid.url) {
               videoEl.setAttribute('data-vsrc', vid.url);
-              videoEl.src = vid.url;
+              videoEl.src = playableUrl;
               videoEl.load();
             }
             forcePlayMutedVideo(videoEl);
@@ -3129,7 +3157,7 @@
         inputVideoFile.value = '';
         videoUploadStatus.classList.add('hidden');
         if (tempVideoUrl) {
-          videoModalPreview.src = tempVideoUrl;
+          videoModalPreview.src = resolvePlayableMediaUrl(tempVideoUrl);
           videoModalPreviewWrap.classList.remove('hidden');
           forcePlayMutedVideo(videoModalPreview);
         } else {
@@ -3214,7 +3242,7 @@
           tempVideoUrl = uploadedUrl;
           tempVideoName = file.name;
           inputVideoUrl.value = uploadedUrl.startsWith('data:') ? '' : uploadedUrl;
-          videoModalPreview.src = uploadedUrl;
+          videoModalPreview.src = resolvePlayableMediaUrl(uploadedUrl);
           videoModalPreviewWrap.classList.remove('hidden');
           forcePlayMutedVideo(videoModalPreview);
           inputVideoFile.value = '';
@@ -3237,7 +3265,13 @@
         // Đảm bảo video tự động phát mượt mỗi khi cuộn vào khung hình hoặc quay lại tab
         document.querySelectorAll('[data-showcase-video]').forEach((v) => {
           v.addEventListener('loadedmetadata', () => forcePlayMutedVideo(v));
+          v.addEventListener('loadeddata', () => forcePlayMutedVideo(v));
           v.addEventListener('canplay', () => forcePlayMutedVideo(v));
+          v.addEventListener('error', () => {
+            if (currentRoute.type === 'admin' && v.getAttribute('src')) {
+              showToast('Video không phát được: hãy dùng file MP4 (chuẩn H.264) và đảm bảo đã cập nhật public/_worker.js!');
+            }
+          });
           v.addEventListener('pause', () => {
             if (v.getAttribute('src') && !document.hidden) forcePlayMutedVideo(v);
           });
@@ -4379,7 +4413,8 @@
         if (!window.location.protocol.startsWith('http')) return null;
         try {
           const fd = new FormData();
-          fd.append('file', file);
+          fd.append('file', file, file.name || 'media.mp4');
+          fd.append('filename', file.name || '');
           const pass = sessionStorage.getItem(ADMIN_PASS_SESSION_KEY) || 'admin123';
           const res = await fetch('/api/audio', {
             method: 'POST',
@@ -4564,7 +4599,7 @@
           if (currentTrackIdx >= pl.length) currentTrackIdx = 0;
           const track = pl[currentTrackIdx];
           if (track && track.url && customAudioEl.getAttribute('data-track-id') !== track.id) {
-            customAudioEl.src = track.url;
+            customAudioEl.src = resolvePlayableMediaUrl(track.url);
             customAudioEl.setAttribute('data-track-id', track.id);
             customAudioEl.preload = 'auto';
           }
@@ -4586,7 +4621,7 @@
             if (currentTrackIdx >= pl.length) currentTrackIdx = 0;
             const track = pl[currentTrackIdx];
             if (forceReload || customAudioEl.getAttribute('data-track-id') !== track.id) {
-              customAudioEl.src = track.url;
+              customAudioEl.src = resolvePlayableMediaUrl(track.url);
               customAudioEl.setAttribute('data-track-id', track.id);
               customAudioEl.load();
             }
