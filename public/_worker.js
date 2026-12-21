@@ -57,6 +57,64 @@ function detectMimeType(fileType, filename) {
   return "application/octet-stream";
 }
 
+function base64ToUint8Array(b64) {
+  const clean = String(b64 || "").replace(/\s+/g, "");
+  const bin = atob(clean);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+// Tự giải mã nếu file âm thanh/video cũ trong KV từng được lưu dạng Data URL (data:audio/...) hoặc JSON base64
+function normalizeStoredBinary(arrayBuffer, fallbackMime) {
+  const bytes = new Uint8Array(arrayBuffer);
+  if (bytes.length > 16) {
+    // Kiểm tra xem đầu dữ liệu có phải chuỗi "data:" hoặc "{" hay không
+    const head = String.fromCharCode(...bytes.slice(0, Math.min(32, bytes.length)));
+    if (head.startsWith("data:")) {
+      try {
+        const text = new TextDecoder().decode(bytes);
+        const comma = text.indexOf(",");
+        if (comma !== -1) {
+          const mimePart = text.slice(5, comma).split(";")[0].trim() || fallbackMime;
+          return { buffer: base64ToUint8Array(text.slice(comma + 1)).buffer, mime: mimePart };
+        }
+      } catch (e) {}
+    } else if (head.trimStart().startsWith("{")) {
+      try {
+        const text = new TextDecoder().decode(bytes);
+        const obj = JSON.parse(text);
+        const rawB64 = obj.data || obj.base64 || obj.content || "";
+        if (typeof rawB64 === "string" && rawB64.length > 32) {
+          const comma = rawB64.indexOf(",");
+          const payload = rawB64.startsWith("data:") && comma !== -1 ? rawB64.slice(comma + 1) : rawB64;
+          const mime = obj.mime || obj.type || obj.contentType || fallbackMime;
+          return { buffer: base64ToUint8Array(payload).buffer, mime };
+        }
+      } catch (e) {}
+    }
+  }
+  return { buffer: arrayBuffer, mime: fallbackMime };
+}
+
+async function fetchMediaFromKV(kv, rawId) {
+  const id = String(rawId || "").replace(/[^a-zA-Z0-9_.:-]/g, "");
+  if (!id) return null;
+  const candidates = [id];
+  if (!id.startsWith("audio:") && !id.startsWith("video_")) candidates.push("audio:" + id);
+  if (!id.startsWith("audio_") && !id.startsWith("video_")) candidates.push("audio_" + id);
+  if (!id.startsWith("media:")) candidates.push("media:" + id);
+  if (!id.startsWith("mp3:")) candidates.push("mp3:" + id);
+
+  for (const key of candidates) {
+    const res = await kv.getWithMetadata(key, "arrayBuffer");
+    if (res && res.value) {
+      return { id: key, value: res.value, metadata: res.metadata || {} };
+    }
+  }
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -78,7 +136,7 @@ export default {
       return jsonResponse({ ok: false, error: "Method Not Allowed" }, 405);
     }
 
-    // 2. Upload Media API (hỗ trợ cả MP3 lẫn Video MP4/WebM tối đa 24MB lên Cloudflare KV)
+    // 2. Upload Media API (MP3 & Video MP4/WebM tối đa 24MB lên Cloudflare KV)
     if (pathname === "/api/audio" && request.method === "POST") {
       if (!env.WEDDING_KV) return jsonResponse({ ok: false, error: "Chưa gắn KV Namespace WEDDING_KV" }, 503);
       const form = await request.formData();
@@ -94,21 +152,32 @@ export default {
       const mime = detectMimeType(file.type, rawName);
       const prefix = mime.startsWith("video/") ? "video_" : "audio_";
       const id = prefix + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
-      await env.WEDDING_KV.put(id, bytes, { metadata: { mime, size: bytes.byteLength, name: String(rawName).slice(0, 120) } });
+      await env.WEDDING_KV.put(id, bytes, {
+        metadata: { mime, size: bytes.byteLength, name: String(rawName).slice(0, 120) }
+      });
       return jsonResponse({ ok: true, id, mime, url: "/api/audio/" + id });
     }
 
-    // 3. Stream Media API (GET / HEAD — hỗ trợ đầy đủ HTTP Range 206 cho Video & Audio trên Chrome/iOS/Android)
-    if (pathname.startsWith("/api/audio/") && (request.method === "GET" || request.method === "HEAD")) {
-      if (!env.WEDDING_KV) return new Response("WEDDING_KV not bound", { status: 500 });
-      const id = pathname.replace("/api/audio/", "").replace(/[^a-zA-Z0-9_-]/g, "");
-      const { value, metadata } = await env.WEDDING_KV.getWithMetadata(id, "arrayBuffer");
-      if (!value) return new Response("Media not found", { status: 404 });
+    // 3. Stream Media API — hỗ trợ CẢ /api/audio/<id> LẪN /api/audio?id=<id> (tương thích bản cũ)
+    const isMediaGet =
+      (request.method === "GET" || request.method === "HEAD") &&
+      (pathname.startsWith("/api/audio/") || (pathname === "/api/audio" && url.searchParams.has("id")));
 
-      const fallbackMime = id.startsWith("video_") ? "video/mp4" : "audio/mpeg";
-      const mime = (metadata && metadata.mime && metadata.mime !== "application/octet-stream")
-        ? metadata.mime
-        : fallbackMime;
+    if (isMediaGet) {
+      if (!env.WEDDING_KV) return new Response("WEDDING_KV not bound", { status: 500 });
+      const rawId = pathname.startsWith("/api/audio/")
+        ? pathname.slice("/api/audio/".length)
+        : url.searchParams.get("id");
+      const found = await fetchMediaFromKV(env.WEDDING_KV, rawId);
+      if (!found) return new Response("Media not found", { status: 404 });
+
+      const metaMime = found.metadata && (found.metadata.mime || found.metadata.contentType || found.metadata.type);
+      const fallbackMime = found.id.startsWith("video_") ? "video/mp4" : "audio/mpeg";
+      const initialMime = (metaMime && metaMime !== "application/octet-stream") ? metaMime : fallbackMime;
+      const normalized = normalizeStoredBinary(found.value, initialMime);
+
+      const value = normalized.buffer;
+      const mime = normalized.mime;
       const total = value.byteLength;
       const baseHeaders = {
         "Content-Type": mime,
