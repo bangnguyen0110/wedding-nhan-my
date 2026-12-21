@@ -8,10 +8,12 @@
 }</style>
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thiệp Mời Đám Cưới Nhân & Mi</title>
+  <title>Thiệp Mời Đám Cưới Nhân &amp; Mi</title>
+  <meta name="description" content="Trân trọng kính mời Quý Khách đến chung vui và chúc phúc trong ngày trọng đại của gia đình chúng tôi.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Thiệp Mời Đám Cưới Nhân & Mi">
+  <meta property="og:title" content="Thiệp Mời Đám Cưới Nhân &amp; Mi">
   <meta property="og:description" content="Trân trọng kính mời Quý Khách đến chung vui và chúc phúc trong ngày trọng đại của gia đình chúng tôi.">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -669,6 +671,65 @@
       border-color: #801323;
     }
 
+    /* =========================================================================
+       8. KHUNG XEM TRƯỚC & CĂN ẢNH THUMB KHI GỬI LINK (ZALO / FACEBOOK / MESSENGER)
+       ========================================================================= */
+    .seo-zalo-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 14px;
+      color: #1F2937;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+    .seo-thumb-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1200 / 630;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2D1B1E 0%, #7B1122 100%);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .seo-thumb-stage:active { cursor: grabbing; }
+    .seo-thumb-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    .seo-thumb-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: #FAF5EC;
+    }
+    .seo-crop-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(27, 16, 19, 0.78);
+      color: #E4CB96;
+      border: 1px solid rgba(198, 161, 91, 0.55);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 10px;
+      font-weight: 500;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+
 
   </style>
 <script id="baked-wedding-config">window.__BAKED_WEDDING_PUBLISHED__ = {"activeTemplate":"editorial","weddingDate":"2027-02-14T18:00","musicMode":"synth","customAudioUrl":"","showEnvelope":true,"lastPublishedAt":null,"guests":{"anh-hoang-nam-va-gia-dinh":{"name":"Anh Hoàng Nam & Gia Đình","salutation":"Trân trọng kính mời"},"chi-minh-thu":{"name":"Chị Minh Thư","salutation":"Thân mời"}},"templates":{"royal":{"theme":{"red":"#7B1122","cream":"#FAF5EC","gold":"#C6A15B","ink":"#2D1B1E"},"fonts":{"heading":"'Playfair Display', serif","script":"'Dancing Script', cursive","body":"'Cormorant Garamond', serif"},"texts":{},"styles":{},"images":{}},"editorial":{"theme":{"red":"#801323","cream":"#FBF8F1","gold":"#B89656","ink":"#2A201D"},"fonts":{"heading":"'Cormorant Garamond', serif","script":"'Charm', cursive","body":"'Lora', serif"},"texts":{},"styles":{},"images":{}}}};</script></head>
@@ -727,6 +788,14 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"></path>
         </svg>
         <span class="hidden xl:inline">Video</span>
+      </button>
+
+      <!-- 3C. Ảnh Thumb Chia Sẻ Link (Zalo / Facebook) -->
+      <button type="button" id="btn-open-seo-modal" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-medium transition shrink-0 cursor-pointer" title="Cài đặt Ảnh Thumb lớn &amp; Tiêu đề khi gửi link Zalo / Facebook">
+        <svg class="w-4 h-4 text-[#E4CB96]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"></path>
+        </svg>
+        <span class="hidden xl:inline">Ảnh Share</span>
       </button>
 
       <!-- 4. Nhạc & Ngày cưới -->
@@ -1224,6 +1293,106 @@
         <div class="flex items-center gap-2">
           <button type="button" id="btn-cancel-video-modal" class="px-4 py-2 rounded-xl bg-white/10 text-xs hover:bg-white/15 cursor-pointer">Hủy</button>
           <button type="button" id="btn-apply-video" class="px-5 py-2 rounded-xl bg-[#C6A15B] text-[#2D1B1E] font-semibold text-xs hover:brightness-105 cursor-pointer">Lưu Video</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cài Đặt Ảnh Thumb Lớn Khi Gửi Link (Zalo / Facebook / Messenger / Telegram) -->
+  <div id="seo-modal" class="admin-only hidden fixed inset-0 z-[65] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 font-ui">
+    <div class="bg-[#1B1013] text-[#FAF5EC] border border-[#C6A15B]/45 rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div>
+          <h3 class="text-base font-semibold text-[#E4CB96]">Ảnh Thumb Khi Gửi Link (Zalo / Facebook)</h3>
+          <p class="text-[11px] text-white/60 mt-0.5">Chuẩn ảnh ngang lớn 1200×630px hiển thị full khung trên Zalo, Messenger, Facebook, Telegram</p>
+        </div>
+        <button type="button" id="btn-close-seo-modal" class="p-1.5 rounded-lg hover:bg-white/10 cursor-pointer">✕</button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <!-- Xem trước trực tiếp dạng thẻ gửi link Zalo -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-medium text-[#E4CB96]">Xem trước khi gửi link trên Zalo / Messenger</span>
+            <span class="text-[10.5px] text-white/55">Kéo trên ảnh để căn khung mặt cô dâu chú rể</span>
+          </div>
+          <div class="seo-zalo-card">
+            <div id="seo-preview-url" class="text-[12px] text-[#0068FF] font-medium truncate mb-2">https://weddingnhanvamy.io.vn/</div>
+            <div id="seo-thumb-stage" class="seo-thumb-stage">
+              <img id="seo-thumb-preview-img" src="" alt="Xem trước ảnh thumb" class="hidden">
+              <div id="seo-thumb-empty" class="seo-thumb-empty">
+                <svg class="w-8 h-8 text-[#E4CB96] mb-1.5 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"></path>
+                </svg>
+                <div class="text-xs font-semibold text-[#E4CB96]">Chưa có ảnh Thumb chia sẻ</div>
+                <div class="text-[10.5px] text-white/70 mt-0.5">Hãy chọn ảnh cưới bên dưới (tự động xuất chuẩn 1200×630)</div>
+              </div>
+              <span id="seo-crop-badge" class="seo-crop-badge hidden">1200×630 • Kéo để căn</span>
+            </div>
+            <div id="seo-preview-title" class="mt-2.5 text-[14px] font-bold text-[#111827] leading-snug line-clamp-2">Thiệp Mời Wedding Nhân &amp; My</div>
+            <div id="seo-preview-desc" class="mt-1 text-[12px] text-[#4B5563] leading-relaxed line-clamp-2">Trân trọng kính mời Quý Khách đến chung vui và chúc phúc trong ngày trọng đại của gia đình chúng tôi.</div>
+            <div id="seo-preview-domain" class="mt-1.5 text-[11px] text-[#0068FF]">weddingnhanvamy.io.vn</div>
+          </div>
+        </div>
+
+        <!-- Tải ảnh lên hoặc dán URL -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+          <label class="sm:col-span-6 flex items-center justify-center gap-2 py-3 px-3.5 rounded-2xl border-2 border-dashed border-[#C6A15B]/60 hover:bg-white/5 cursor-pointer transition text-center">
+            <svg class="w-5 h-5 text-[#E4CB96] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"></path>
+            </svg>
+            <span class="text-xs font-semibold text-[#E4CB96]">Tải ảnh Thumb từ máy</span>
+            <input type="file" id="input-seo-thumb-file" accept="image/*" class="hidden">
+          </label>
+          <div class="sm:col-span-6">
+            <input type="url" id="input-seo-thumb-url" placeholder="Hoặc dán link ảnh https://...jpg" class="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-3 text-xs text-white outline-none focus:border-[#C6A15B]">
+          </div>
+        </div>
+
+        <!-- Thanh căn vị trí cắt ảnh chuẩn 1200x630 -->
+        <div id="seo-pos-controls" class="hidden p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] text-white/80">Căn vị trí ảnh trong khung 1200×630:</span>
+            <div class="flex items-center gap-1">
+              <button type="button" data-seo-pos="50,15" class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-[#C6A15B] hover:text-[#2D1B1E] text-[10.5px] cursor-pointer">Trên</button>
+              <button type="button" data-seo-pos="50,35" class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-[#C6A15B] hover:text-[#2D1B1E] text-[10.5px] cursor-pointer">Chân dung</button>
+              <button type="button" data-seo-pos="50,50" class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-[#C6A15B] hover:text-[#2D1B1E] text-[10.5px] cursor-pointer">Giữa</button>
+              <button type="button" data-seo-pos="50,80" class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-[#C6A15B] hover:text-[#2D1B1E] text-[10.5px] cursor-pointer">Dưới</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="flex justify-between text-[10.5px] text-white/70 mb-1"><span>Ngang (X)</span><strong id="seo-pos-x-lbl" class="text-[#E4CB96]">50%</strong></div>
+              <input type="range" id="seo-pos-x" min="0" max="100" value="50" class="w-full accent-[#C6A15B]">
+            </div>
+            <div>
+              <div class="flex justify-between text-[10.5px] text-white/70 mb-1"><span>Dọc (Y)</span><strong id="seo-pos-y-lbl" class="text-[#E4CB96]">35%</strong></div>
+              <input type="range" id="seo-pos-y" min="0" max="100" value="35" class="w-full accent-[#C6A15B]">
+            </div>
+          </div>
+        </div>
+
+        <div id="seo-upload-status" class="hidden text-xs text-[#E4CB96] bg-white/5 border border-[#C6A15B]/30 rounded-xl px-3.5 py-2.5"></div>
+
+        <!-- Tiêu đề & Mô tả khi chia sẻ link -->
+        <div class="space-y-3 pt-2 border-t border-white/10">
+          <div>
+            <label class="text-xs text-white/80 block mb-1">Tiêu đề khi gửi link (OG Title)</label>
+            <input type="text" id="input-seo-title" maxlength="120" placeholder="Thiệp Mời Wedding Nhân &amp; My" class="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-[#C6A15B]">
+          </div>
+          <div>
+            <label class="text-xs text-white/80 block mb-1">Mô tả ngắn bên dưới tiêu đề (OG Description)</label>
+            <textarea id="input-seo-desc" rows="2" maxlength="260" placeholder="Trân trọng kính mời Quý Khách đến chung vui và chúc phúc trong ngày trọng đại của gia đình chúng tôi." class="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#C6A15B] resize-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10">
+        <button type="button" id="btn-remove-seo-thumb" class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/30 text-red-200 text-xs font-medium cursor-pointer">Xóa Ảnh</button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-cancel-seo-modal" class="px-3.5 py-2 rounded-xl bg-white/10 text-xs hover:bg-white/15 cursor-pointer">Hủy</button>
+          <button type="button" id="btn-save-seo-draft" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-[#C6A15B]/45 text-[#E4CB96] font-semibold text-xs cursor-pointer">Lưu Nháp</button>
+          <button type="button" id="btn-save-seo-publish" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#C6A15B] via-[#E4CB96] to-[#B68A3E] text-[#2D1B1E] font-semibold text-xs hover:brightness-105 cursor-pointer shadow-lg">Lưu &amp; Xuất Bản</button>
         </div>
       </div>
     </div>
@@ -2288,6 +2457,13 @@
           customAudioUrl: '',
           playlist: [],
           video: { url: '', name: '', ratio: '16-9' },
+          seo: {
+            title: 'Thiệp Mời Wedding Nhân & My',
+            description: 'Trân trọng kính mời Quý Khách đến chung vui và chúc phúc trong ngày trọng đại của gia đình chúng tôi.',
+            image: '',
+            posX: 50,
+            posY: 35,
+          },
           showEnvelope: true,
           lastPublishedAt: null,
           guests: {
@@ -2341,6 +2517,15 @@
         cfg.video = cfg.video && typeof cfg.video === 'object'
           ? { url: cfg.video.url || '', name: cfg.video.name || '', ratio: cfg.video.ratio || '16-9' }
           : { url: '', name: '', ratio: '16-9' };
+        cfg.seo = cfg.seo && typeof cfg.seo === 'object'
+          ? {
+              title: cfg.seo.title || def.seo.title,
+              description: cfg.seo.description || def.seo.description,
+              image: cfg.seo.image || '',
+              posX: typeof cfg.seo.posX === 'number' ? cfg.seo.posX : 50,
+              posY: typeof cfg.seo.posY === 'number' ? cfg.seo.posY : 35,
+            }
+          : deepClone(def.seo);
 
         // Chuyển đổi customAudioUrl cũ sang playlist nếu playlist đang trống
         if (cfg.customAudioUrl && !cfg.customAudioUrl.startsWith('blob:') && cfg.playlist.length === 0) {
@@ -2443,6 +2628,9 @@
         }
         if (copy.video && copy.video.url && copy.video.url.startsWith('blob:')) {
           copy.video.url = '';
+        }
+        if (copy.seo && copy.seo.image && copy.seo.image.startsWith('blob:')) {
+          copy.seo.image = '';
         }
         idbPut(key, copy);
         try {
@@ -2773,9 +2961,10 @@
           if (envEGuest) envEGuest.textContent = 'Kính mời Quý Khách & Gia Đình';
 
           if (routeInd) routeInd.textContent = '/';
+          const baseSeoTitle = (state.seo && state.seo.title) || 'Thiệp Mời Wedding Nhân & My';
           document.title = currentRoute.type === 'admin'
             ? 'Admin Studio (/adminne) — Trình Chỉnh Sửa Thiệp Cưới'
-            : 'Thiệp Cưới Sang Trọng — Trang Chủ';
+            : baseSeoTitle;
         }
       }
 
@@ -3067,7 +3256,10 @@
           const commaIdx = rawUrl.indexOf(',');
           if (commaIdx === -1) return rawUrl;
           const header = rawUrl.slice(5, commaIdx);
-          const mime = (header.split(';')[0] || 'video/mp4').trim();
+          let mime = (header.split(';')[0] || 'video/mp4').trim().toLowerCase();
+          if (mime === 'audio/mp3' || mime === 'audio/x-mp3' || mime === 'audio/mpeg3') mime = 'audio/mpeg';
+          if (mime === 'audio/x-m4a' || mime === 'audio/m4a') mime = 'audio/mp4';
+          if (mime === 'video/quicktime') mime = 'video/mp4';
           const b64 = rawUrl.slice(commaIdx + 1);
           const binStr = atob(b64);
           const len = binStr.length;
@@ -3348,6 +3540,283 @@
         });
       }
 
+      /* -----------------------------------------------------------------------
+         4D. CÀI ĐẶT ẢNH THUMB CHIA SẺ LINK (CHUẨN 1200×630 CHO ZALO / FACEBOOK)
+         ----------------------------------------------------------------------- */
+      const seoModal = document.getElementById('seo-modal');
+      const seoThumbStage = document.getElementById('seo-thumb-stage');
+      const seoThumbPreviewImg = document.getElementById('seo-thumb-preview-img');
+      const seoThumbEmpty = document.getElementById('seo-thumb-empty');
+      const seoCropBadge = document.getElementById('seo-crop-badge');
+      const seoPosControls = document.getElementById('seo-pos-controls');
+      const seoPosX = document.getElementById('seo-pos-x');
+      const seoPosY = document.getElementById('seo-pos-y');
+      const seoPosXLbl = document.getElementById('seo-pos-x-lbl');
+      const seoPosYLbl = document.getElementById('seo-pos-y-lbl');
+      const inputSeoThumbFile = document.getElementById('input-seo-thumb-file');
+      const inputSeoThumbUrl = document.getElementById('input-seo-thumb-url');
+      const inputSeoTitle = document.getElementById('input-seo-title');
+      const inputSeoDesc = document.getElementById('input-seo-desc');
+      const seoUploadStatus = document.getElementById('seo-upload-status');
+      const seoPreviewTitle = document.getElementById('seo-preview-title');
+      const seoPreviewDesc = document.getElementById('seo-preview-desc');
+      const seoPreviewUrl = document.getElementById('seo-preview-url');
+      const seoPreviewDomain = document.getElementById('seo-preview-domain');
+
+      let seoTempSourceImg = null; // HTMLImageElement khi người dùng chọn ảnh từ máy để cắt 1200x630
+      let seoTempExternalUrl = '';
+      let seoCropX = 50;
+      let seoCropY = 35;
+      let seoNeedsUploadCrop = false;
+
+      function updateSeoPreviewUI() {
+        const origin = getCleanBaseOrigin() || 'https://weddingnhanvamy.io.vn';
+        const domain = origin.replace(/^https?:\/\//i, '');
+        if (seoPreviewUrl) seoPreviewUrl.textContent = origin + '/';
+        if (seoPreviewDomain) seoPreviewDomain.textContent = domain;
+
+        const t = inputSeoTitle.value.trim() || 'Thiệp Mời Wedding Nhân & My';
+        const d = inputSeoDesc.value.trim() || 'Trân trọng kính mời Quý Khách đến chung vui và chúc phúc trong ngày trọng đại của gia đình chúng tôi.';
+        seoPreviewTitle.textContent = t;
+        seoPreviewDesc.textContent = d;
+
+        seoPosX.value = seoCropX;
+        seoPosY.value = seoCropY;
+        seoPosXLbl.textContent = seoCropX + '%';
+        seoPosYLbl.textContent = seoCropY + '%';
+        seoThumbPreviewImg.style.objectPosition = `${seoCropX}% ${seoCropY}%`;
+
+        const hasImg = Boolean(seoThumbPreviewImg.getAttribute('src'));
+        seoThumbPreviewImg.classList.toggle('hidden', !hasImg);
+        seoThumbEmpty.classList.toggle('hidden', hasImg);
+        seoCropBadge.classList.toggle('hidden', !hasImg);
+        seoPosControls.classList.toggle('hidden', !seoTempSourceImg);
+      }
+
+      // Render ảnh cắt chính xác chuẩn 1200x630 JPEG (tỷ lệ 1.91:1 hiện ảnh lớn trên Zalo / Facebook / Messenger)
+      function renderSeoThumb1200x630Blob(imgEl, posXPercent, posYPercent) {
+        return new Promise((resolve, reject) => {
+          try {
+            const targetW = 1200;
+            const targetH = 630;
+            const targetRatio = targetW / targetH;
+            const natW = imgEl.naturalWidth || imgEl.width;
+            const natH = imgEl.naturalHeight || imgEl.height;
+            if (!natW || !natH) return reject(new Error('Invalid image'));
+
+            const srcRatio = natW / natH;
+            let sx = 0, sy = 0, sw = natW, sh = natH;
+            if (srcRatio > targetRatio) {
+              // Ảnh rộng hơn 1200x630 -> cắt ngang theo posXPercent
+              sw = natH * targetRatio;
+              sx = (natW - sw) * (posXPercent / 100);
+            } else {
+              // Ảnh cao hơn 1200x630 -> cắt dọc theo posYPercent
+              sh = natW / targetRatio;
+              sy = (natH - sh) * (posYPercent / 100);
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#1B1013';
+            ctx.fillRect(0, 0, targetW, targetH);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(imgEl, sx, sy, sw, sh, 0, 0, targetW, targetH);
+
+            canvas.toBlob((blob) => {
+              if (!blob) return reject(new Error('toBlob failed'));
+              resolve(blob);
+            }, 'image/jpeg', 0.88);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function openSeoModal() {
+        const seo = draftState.seo || {};
+        inputSeoTitle.value = seo.title || 'Thiệp Mời Wedding Nhân & My';
+        inputSeoDesc.value = seo.description || 'Trân trọng kính mời Quý Khách đến chung vui và chúc phúc trong ngày trọng đại của gia đình chúng tôi.';
+        seoCropX = typeof seo.posX === 'number' ? seo.posX : 50;
+        seoCropY = typeof seo.posY === 'number' ? seo.posY : 35;
+        seoTempSourceImg = null;
+        seoNeedsUploadCrop = false;
+        seoTempExternalUrl = seo.image || '';
+        inputSeoThumbFile.value = '';
+        inputSeoThumbUrl.value = seoTempExternalUrl && !seoTempExternalUrl.startsWith('data:') ? seoTempExternalUrl : '';
+        seoUploadStatus.classList.add('hidden');
+
+        if (seoTempExternalUrl) {
+          seoThumbPreviewImg.src = seoTempExternalUrl;
+        } else {
+          seoThumbPreviewImg.removeAttribute('src');
+        }
+        updateSeoPreviewUI();
+        seoModal.classList.remove('hidden');
+      }
+
+      function closeSeoModal() {
+        seoModal.classList.add('hidden');
+      }
+
+      async function saveSeoSettings(andPublish = false) {
+        const titleVal = inputSeoTitle.value.trim() || 'Thiệp Mời Wedding Nhân & My';
+        const descVal = inputSeoDesc.value.trim() || 'Trân trọng kính mời Quý Khách đến chung vui và chúc phúc trong ngày trọng đại của gia đình chúng tôi.';
+        let finalImageUrl = inputSeoThumbUrl.value.trim() || seoTempExternalUrl;
+
+        // Nếu người dùng vừa tải ảnh từ thiết bị -> xuất chuẩn 1200x630 JPEG & upload lên Cloudflare KV để lấy URL thật
+        if (seoTempSourceImg && seoNeedsUploadCrop) {
+          seoUploadStatus.classList.remove('hidden');
+          seoUploadStatus.textContent = 'Đang xuất ảnh chuẩn 1200×630 và tải lên Cloudflare...';
+          try {
+            const jpegBlob = await renderSeoThumb1200x630Blob(seoTempSourceImg, seoCropX, seoCropY);
+            const fileObj = new File([jpegBlob], 'og-thumb.jpg', { type: 'image/jpeg' });
+            const cloudUrl = await tryUploadAudioCloud(fileObj);
+            if (!cloudUrl) {
+              seoUploadStatus.textContent = 'Không kết nối được API /api/audio trên Cloudflare KV. Hãy đảm bảo đã cập nhật public/_worker.js hoặc dán link ảnh https:// trực tiếp.';
+              showToast('Chưa tải được ảnh lên Cloudflare KV — hãy kiểm tra public/_worker.js.');
+              return;
+            }
+            finalImageUrl = cloudUrl;
+            seoTempExternalUrl = cloudUrl;
+            seoNeedsUploadCrop = false;
+            inputSeoThumbUrl.value = cloudUrl;
+            seoThumbPreviewImg.src = cloudUrl;
+            seoUploadStatus.textContent = '✓ Đã lưu ảnh Thumb chuẩn 1200×630 lên Cloudflare thành công!';
+          } catch (err) {
+            seoUploadStatus.textContent = 'Có lỗi khi xử lý ảnh Thumb. Vui lòng thử lại ảnh JPG/PNG khác.';
+            return;
+          }
+        }
+
+        if (finalImageUrl && finalImageUrl.startsWith('data:')) {
+          showToast('Zalo/Facebook không đọc được ảnh base64 — hãy tải ảnh từ máy trên domain thật hoặc dán link https://');
+          return;
+        }
+
+        draftState.seo = {
+          title: titleVal,
+          description: descVal,
+          image: finalImageUrl,
+          posX: seoCropX,
+          posY: seoCropY,
+        };
+        markDraftChanged();
+        closeSeoModal();
+
+        if (andPublish) {
+          publishDraftToHome();
+        } else {
+          showToast('Đã lưu ảnh Thumb vào bản nháp! Nhấn "Xuất bản" để đồng bộ lên Zalo/Facebook.');
+        }
+      }
+
+      function initSeoEvents() {
+        const openBtn = document.getElementById('btn-open-seo-modal');
+        if (openBtn) openBtn.addEventListener('click', openSeoModal);
+        document.getElementById('btn-close-seo-modal').addEventListener('click', closeSeoModal);
+        document.getElementById('btn-cancel-seo-modal').addEventListener('click', closeSeoModal);
+
+        inputSeoTitle.addEventListener('input', updateSeoPreviewUI);
+        inputSeoDesc.addEventListener('input', updateSeoPreviewUI);
+
+        inputSeoThumbUrl.addEventListener('input', () => {
+          const val = inputSeoThumbUrl.value.trim();
+          seoTempSourceImg = null;
+          seoNeedsUploadCrop = false;
+          seoTempExternalUrl = val;
+          if (val) seoThumbPreviewImg.src = val;
+          else seoThumbPreviewImg.removeAttribute('src');
+          updateSeoPreviewUI();
+        });
+
+        inputSeoThumbFile.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const imgObj = new Image();
+            imgObj.onload = () => {
+              seoTempSourceImg = imgObj;
+              seoNeedsUploadCrop = true;
+              seoCropX = 50;
+              seoCropY = 35;
+              seoThumbPreviewImg.src = ev.target.result;
+              inputSeoThumbUrl.value = '';
+              seoUploadStatus.classList.remove('hidden');
+              seoUploadStatus.textContent = `Đã chọn "${file.name}" (${imgObj.naturalWidth}×${imgObj.naturalHeight}). Kéo trên ảnh để căn mặt rồi bấm "Lưu & Xuất Bản".`;
+              updateSeoPreviewUI();
+            };
+            imgObj.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+          inputSeoThumbFile.value = '';
+        });
+
+        seoPosX.addEventListener('input', () => {
+          seoCropX = Number(seoPosX.value);
+          if (seoTempSourceImg) seoNeedsUploadCrop = true;
+          updateSeoPreviewUI();
+        });
+        seoPosY.addEventListener('input', () => {
+          seoCropY = Number(seoPosY.value);
+          if (seoTempSourceImg) seoNeedsUploadCrop = true;
+          updateSeoPreviewUI();
+        });
+        document.querySelectorAll('[data-seo-pos]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const [x, y] = btn.getAttribute('data-seo-pos').split(',').map(Number);
+            seoCropX = x;
+            seoCropY = y;
+            if (seoTempSourceImg) seoNeedsUploadCrop = true;
+            updateSeoPreviewUI();
+          });
+        });
+
+        // Kéo trực tiếp trên khung xem trước Zalo để căn ảnh nhanh
+        let draggingSeo = false;
+        let dragStartX = 0, dragStartY = 0, origCropX = 50, origCropY = 35;
+        seoThumbStage.addEventListener('pointerdown', (e) => {
+          if (!seoTempSourceImg) return;
+          draggingSeo = true;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          origCropX = seoCropX;
+          origCropY = seoCropY;
+          try { seoThumbStage.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        seoThumbStage.addEventListener('pointermove', (e) => {
+          if (!draggingSeo || !seoTempSourceImg) return;
+          const rect = seoThumbStage.getBoundingClientRect();
+          const dx = ((e.clientX - dragStartX) / rect.width) * 100;
+          const dy = ((e.clientY - dragStartY) / rect.height) * 100;
+          seoCropX = Math.max(0, Math.min(100, Math.round(origCropX - dx)));
+          seoCropY = Math.max(0, Math.min(100, Math.round(origCropY - dy)));
+          seoNeedsUploadCrop = true;
+          updateSeoPreviewUI();
+        });
+        seoThumbStage.addEventListener('pointerup', () => { draggingSeo = false; });
+
+        document.getElementById('btn-remove-seo-thumb').addEventListener('click', () => {
+          seoTempSourceImg = null;
+          seoNeedsUploadCrop = false;
+          seoTempExternalUrl = '';
+          inputSeoThumbUrl.value = '';
+          seoThumbPreviewImg.removeAttribute('src');
+          draftState.seo = { ...(draftState.seo || {}), image: '' };
+          markDraftChanged();
+          updateSeoPreviewUI();
+          showToast('Đã xóa ảnh Thumb');
+        });
+
+        document.getElementById('btn-save-seo-draft').addEventListener('click', () => saveSeoSettings(false));
+        document.getElementById('btn-save-seo-publish').addEventListener('click', () => saveSeoSettings(true));
+      }
+
+
 
       /* -----------------------------------------------------------------------
          5. LƯU NHÁP (/adminne) & XUẤT BẢN RA TRANG CHỦ (/)
@@ -3387,6 +3856,9 @@
           }
           if (payload.video && payload.video.url && payload.video.url.startsWith('blob:')) {
             payload.video.url = '';
+          }
+          if (payload.seo && payload.seo.image && payload.seo.image.startsWith('blob:')) {
+            payload.seo.image = '';
           }
 
           const res = await fetch('/api/wedding', {
@@ -3553,7 +4025,7 @@
           el.removeAttribute('contenteditable');
           el.classList.remove('editing-active');
         });
-        ['template-modal', 'guests-modal', 'settings-modal', 'quick-map-modal', 'video-modal', 'publish-modal', 'image-modal', 'confirm-reset-modal', 'download-pack-modal', 'floating-text-toolbar', 'lightbox-modal'].forEach((id) => {
+        ['template-modal', 'guests-modal', 'settings-modal', 'quick-map-modal', 'video-modal', 'seo-modal', 'publish-modal', 'image-modal', 'confirm-reset-modal', 'download-pack-modal', 'floating-text-toolbar', 'lightbox-modal'].forEach((id) => {
           const node = cloneDoc.querySelector('#' + id);
           if (node) node.classList.add('hidden');
         });
@@ -3569,6 +4041,9 @@
         }
         if (cleanPub.video && cleanPub.video.url && cleanPub.video.url.startsWith('blob:')) {
           cleanPub.video.url = '';
+        }
+        if (cleanPub.seo && cleanPub.seo.image && cleanPub.seo.image.startsWith('blob:')) {
+          cleanPub.seo.image = '';
         }
         scriptEl.textContent = `window.__BAKED_WEDDING_PUBLISHED__ = ${JSON.stringify(cleanPub).replace(/<\//g, '<\\/')};`;
         cloneDoc.querySelector('head').appendChild(scriptEl);
@@ -4652,10 +5127,19 @@
       let userPausedMusic = false;
       let autoUnlockArmed = false;
       let isAudioStarting = false;
-      let lastUnlockAttemptAt = 0;
+      let hasUserInteracted = false;
       let consecutiveAudioErrors = 0;
 
-      // Chuẩn bị sẵn đường dẫn nhạc trước khi khách chạm để iPhone / iPad / Android phát đồng bộ ngay lập tức
+      // Bật kênh phát đa phương tiện trên iOS 17+ / iPadOS 17+ (giúp phát nhạc ngay cả khi iPhone bật cần gạt im lặng)
+      function enableIOSMediaSession() {
+        try {
+          if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+            navigator.audioSession.type = 'playback';
+          }
+        } catch (e) {}
+      }
+
+      // Nạp sẵn link nhạc ngay từ lúc tải trang (KHÔNG gọi load() lại lúc khách bấm phong bì trên iPhone/iPad)
       function primeAudioElement() {
         const st = getViewState();
         const pl = st.playlist || [];
@@ -4672,7 +5156,23 @@
         }
       }
 
-      // Khôi phục nhạc nền ngay lập tức nếu hệ điều hành iOS/iPadOS/Android tạm ngắt <audio> khi <video> khởi chạy
+      function isActuallyPlayingAudio() {
+        const st = getViewState();
+        const pl = st.playlist || [];
+        if (st.musicMode === 'custom' && pl.length > 0) {
+          return !customAudioEl.paused && !customAudioEl.ended;
+        }
+        return Boolean(
+          isMusicPlaying &&
+          typeof Tone !== 'undefined' &&
+          toneReady &&
+          Tone.context &&
+          Tone.context.state === 'running' &&
+          Tone.Transport.state === 'started'
+        );
+      }
+
+      // Khôi phục nhạc nền ngay nếu iOS/iPadOS/Android tạm dừng <audio> khi <video> khởi chạy
       function recoverBackgroundMusicIfInterrupted() {
         if (currentRoute.type === 'admin' || userPausedMusic || !isMusicPlaying) return;
         const st = getViewState();
@@ -4694,16 +5194,20 @@
         }
       }
 
-      // Phát nhạc nền đồng bộ ngay trong user gesture (ưu tiên tuyệt đối cho nhạc nền, tách biệt hoàn toàn với video tắt tiếng)
+      // Phát nhạc nền đồng bộ tuyệt đối trong user gesture (iPhone / iPad / Android / Desktop)
       function startMusic(forceReload = false, opts = {}) {
         const silent = Boolean(opts && opts.silent);
+        const fromGesture = Boolean(opts && opts.fromGesture);
         const st = getViewState();
         const pl = st.playlist || [];
         userPausedMusic = false;
+        enableIOSMediaSession();
 
-        // Tránh gọi chồng chéo nhiều lần trong cùng 1 cú chạm (gây AbortError trên iOS/Android)
-        if (isAudioStarting && !forceReload) {
-          return Promise.resolve(false);
+        if (fromGesture) hasUserInteracted = true;
+
+        // Chỉ chặn gọi trùng cho lệnh tự động nền; KHÔNG BAO GIỜ chặn cú chạm thật của người dùng!
+        if (!fromGesture && !forceReload && (isAudioStarting || isActuallyPlayingAudio())) {
+          return Promise.resolve(isActuallyPlayingAudio());
         }
 
         try {
@@ -4713,12 +5217,20 @@
             }
             if (currentTrackIdx >= pl.length) currentTrackIdx = 0;
             const track = pl[currentTrackIdx];
-            const needSrcChange = forceReload || customAudioEl.getAttribute('data-track-id') !== track.id || !customAudioEl.getAttribute('src');
-            if (needSrcChange) {
-              customAudioEl.src = resolvePlayableMediaUrl(track.url);
+            const desiredUrl = resolvePlayableMediaUrl(track.url);
+            const curTrackId = customAudioEl.getAttribute('data-track-id');
+            const hasSrc = Boolean(customAudioEl.getAttribute('src'));
+
+            // QUAN TRỌNG CHO iOS/iPadOS: Nếu src đã được primeAudioElement() nạp sẵn đúng bài,
+            // tuyệt đối KHÔNG gọi customAudioEl.load() trước play() vì WebKit sẽ reset gesture activation!
+            if (forceReload || curTrackId !== track.id || !hasSrc) {
+              customAudioEl.src = desiredUrl;
               customAudioEl.setAttribute('data-track-id', track.id);
-              customAudioEl.load();
+              if (!fromGesture) {
+                customAudioEl.load();
+              }
             }
+
             customAudioEl.muted = false;
             customAudioEl.volume = 1;
             isAudioStarting = true;
@@ -4730,13 +5242,15 @@
                 isMusicPlaying = true;
                 disarmAutoMusicUnlock();
                 updateMusicDockUI();
+                // Sau khi nhạc nền đã thực sự phát, mới đánh thức video tắt tiếng để không tranh Audio Focus trên iOS
+                setTimeout(() => ensureAllShowcaseVideosPlaying(), 180);
                 return true;
               }).catch(() => {
                 isAudioStarting = false;
                 isMusicPlaying = false;
                 updateMusicDockUI();
                 armAutoMusicUnlock();
-                if (!silent) showToast('Chạm nhẹ vào màn hình để bắt đầu phát nhạc.');
+                if (!silent) showToast('Chạm vào nút đĩa nhạc góc dưới bên phải để phát nhạc.');
                 return false;
               });
             }
@@ -4764,6 +5278,7 @@
                   isMusicPlaying = true;
                   disarmAutoMusicUnlock();
                   updateMusicDockUI();
+                  setTimeout(() => ensureAllShowcaseVideosPlaying(), 180);
                   return true;
                 }).catch(() => {
                   isAudioStarting = false;
@@ -4802,67 +5317,66 @@
         const pl = st.playlist || [];
         if (st.musicMode !== 'custom' || pl.length === 0) return;
         currentTrackIdx = (currentTrackIdx + 1) % pl.length;
-        startMusic(true);
+        startMusic(true, { fromGesture: true });
       }
 
-      // Mở khóa âm thanh tức thì ở cú chạm/click đầu tiên trên iPhone, iPad & Android (nhạc nền chạy TRƯỚC, video chạy sau)
+      // Mở khóa âm thanh chuẩn iOS/iPadOS/Android: CHỈ lắng nghe 'click' (luôn được WebKit/Safari/Zalo/FB công nhận 100%)
+      // và KHÔNG chặn click của chính nút phong bì hay nút nhạc!
       function handleAutoUnlockGesture(e) {
         if (currentRoute.type === 'admin' || userPausedMusic) {
           disarmAutoMusicUnlock();
           return;
         }
-        if (isMusicPlaying && !customAudioEl.paused) {
+        if (isActuallyPlayingAudio()) {
           disarmAutoMusicUnlock();
           return;
         }
-        if (e && e.target && e.target.closest && e.target.closest('#btn-music-toggle')) return;
-
-        const now = Date.now();
-        if (now - lastUnlockAttemptAt < 180) return;
-        lastUnlockAttemptAt = now;
-
-        // Ưu tiên phát nhạc nền ĐỒNG BỘ ngay trong user gesture để iOS/iPadOS không bao giờ chặn
-        startMusic(false, { silent: true });
-        setTimeout(() => ensureAllShowcaseVideosPlaying(), 220);
+        if (e && e.target && e.target.closest) {
+          if (e.target.closest('#btn-music-toggle') || e.target.closest('#btn-music-next')) return;
+          if (e.target.closest('#envelope-overlay')) return; // Phong bì đã có handler trực tiếp gọi đồng bộ
+        }
+        startMusic(false, { silent: true, fromGesture: true });
       }
 
       function armAutoMusicUnlock() {
         if (autoUnlockArmed || currentRoute.type === 'admin' || userPausedMusic) return;
         autoUnlockArmed = true;
-        // Chỉ dùng các sự kiện được iOS Safari / iPadOS / Chrome Android công nhận kích hoạt âm thanh (tránh xung đột pointerdown+touchstart)
-        ['touchend', 'click', 'keydown'].forEach((evt) => {
-          window.addEventListener(evt, handleAutoUnlockGesture, { capture: true, passive: true });
+        ['click', 'keydown'].forEach((evt) => {
+          window.addEventListener(evt, handleAutoUnlockGesture, { passive: true });
         });
       }
 
       function disarmAutoMusicUnlock() {
         if (!autoUnlockArmed) return;
         autoUnlockArmed = false;
-        ['touchend', 'click', 'keydown'].forEach((evt) => {
-          window.removeEventListener(evt, handleAutoUnlockGesture, { capture: true });
+        ['click', 'keydown'].forEach((evt) => {
+          window.removeEventListener(evt, handleAutoUnlockGesture);
         });
       }
 
       function tryAutoPlayOnGuestOpen() {
         if (currentRoute.type === 'admin' || userPausedMusic) return;
+        enableIOSMediaSession();
         primeAudioElement();
         armAutoMusicUnlock();
-        startMusic(false, { silent: true });
-        setTimeout(() => ensureAllShowcaseVideosPlaying(), 300);
+        // Thử phát tự động ngay (chạy được trên Desktop/Zalo/Android WebView cho phép autoplay)
+        // Nếu bị iOS Safari chặn, armAutoMusicUnlock + nút phong bì sẽ phát đồng bộ ngay ở cú chạm đầu tiên
+        startMusic(false, { silent: true, fromGesture: false });
+        setTimeout(() => ensureAllShowcaseVideosPlaying(), 500);
       }
 
       // Hỗ trợ phát nhạc ngay trong ứng dụng Zalo / WeChat / Facebook WebView & iOS bfcache
       document.addEventListener('WeixinJSBridgeReady', () => tryAutoPlayOnGuestOpen(), false);
       window.addEventListener('pageshow', () => {
         if (currentRoute.type !== 'admin' && !userPausedMusic) {
-          if (!isMusicPlaying || customAudioEl.paused) tryAutoPlayOnGuestOpen();
+          if (!isActuallyPlayingAudio()) tryAutoPlayOnGuestOpen();
           ensureAllShowcaseVideosPlaying();
         }
       });
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden && currentRoute.type !== 'admin' && !userPausedMusic) {
           if (isMusicPlaying) recoverBackgroundMusicIfInterrupted();
-          else startMusic(false, { silent: true });
+          else startMusic(false, { silent: true, fromGesture: false });
         }
       });
 
@@ -4877,8 +5391,7 @@
 
       customAudioEl.addEventListener('pause', () => {
         if (!userPausedMusic && isMusicPlaying && !customAudioEl.ended && !document.hidden && currentRoute.type !== 'admin') {
-          // Hệ điều hành di động vừa tạm dừng audio khi video bắt đầu -> tự động phát tiếp ngay
-          setTimeout(() => recoverBackgroundMusicIfInterrupted(), 120);
+          setTimeout(() => recoverBackgroundMusicIfInterrupted(), 140);
         }
       });
 
@@ -4890,20 +5403,17 @@
 
         consecutiveAudioErrors++;
         if (pl.length > 1 && consecutiveAudioErrors < pl.length) {
-          // Thử bài kế tiếp trong danh sách (tối đa 1 vòng, không lặp vô hạn)
           currentTrackIdx = (currentTrackIdx + 1) % pl.length;
-          startMusic(true, { silent: true });
+          startMusic(true, { silent: true, fromGesture: hasUserInteracted });
           return;
         }
 
-        // Toàn bộ bài MP3 hiện tại không tải được (thường do file cũ trước khi đổi _worker.js) -> dừng lặp
         isMusicPlaying = false;
         updateMusicDockUI();
 
         if (currentRoute.type === 'admin') {
-          showToast('File MP3 cũ không còn trên máy chủ — hãy vào "Nhạc, Map & Ngày" xóa bài cũ, tải lại MP3 rồi Xuất bản!');
+          showToast('File MP3 không phát được — hãy xóa bài cũ và tải lại file MP3 mới rồi bấm Xuất bản.');
         } else if (!userPausedMusic && typeof Tone !== 'undefined') {
-          // Dự phòng phát giai điệu Piano Young and Beautiful cho khách thay vì im lặng nhảy bài liên tục
           try {
             Tone.start().then(() => {
               if (Tone.context && Tone.context.state === 'running') {
@@ -4933,12 +5443,12 @@
 
       btnMusic.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (isMusicPlaying && (!customAudioEl.paused || (toneReady && typeof Tone !== 'undefined' && Tone.Transport.state === 'started'))) {
+        if (isActuallyPlayingAudio()) {
           pauseMusic(true);
           showToast('Đã tạm dừng nhạc nền');
         } else {
           consecutiveAudioErrors = 0;
-          startMusic(true);
+          startMusic(false, { fromGesture: true });
           showToast('Đang phát nhạc nền');
         }
       });
@@ -4947,23 +5457,36 @@
         playNextInPlaylist();
       });
 
-      // Chạm dấu sáp hoặc bất kỳ đâu trên phong bì -> ưu tiên phát nhạc ĐỒNG BỘ trước, mở phong bì & chạy video tắt tiếng sau
-      function openEnvelopeAndPlay() {
+      // Chạm dấu sáp hoặc chạm bất kỳ đâu trên phong bì -> PHÁT NHẠC ĐỒNG BỘ TRỰC TIẾP TRONG CLICK (100% iPhone/iPad/Android)
+      let envelopeClickLock = false;
+      function openEnvelopeAndPlay(e) {
+        if (envelopeClickLock) return;
+        envelopeClickLock = true;
+        setTimeout(() => { envelopeClickLock = false; }, 400);
+
+        hasUserInteracted = true;
+        consecutiveAudioErrors = 0;
+
+        // 1. Gọi phát nhạc ĐỒNG BỘ ngay dòng đầu tiên của click handler (không qua setTimeout/await)
+        if (!userPausedMusic) {
+          startMusic(false, { silent: true, fromGesture: true });
+        }
+
+        // 2. Mở hiệu ứng phong bì
         const env = document.getElementById('envelope-overlay');
         if (env && !env.classList.contains('opened')) {
           env.classList.add('opened');
           setTimeout(() => env.classList.add('hidden'), 900);
         }
-        if (!userPausedMusic) {
-          startMusic(false, { silent: true });
-        }
-        setTimeout(() => ensureAllShowcaseVideosPlaying(), 260);
+
+        // 3. Khởi chạy video tắt tiếng sau khi nhạc đã được kích hoạt (tránh iOS CoreMedia tranh Audio Focus)
+        setTimeout(() => ensureAllShowcaseVideosPlaying(), 700);
       }
 
       document.querySelectorAll('[data-open-envelope]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          openEnvelopeAndPlay();
+          openEnvelopeAndPlay(e);
         });
       });
       const envOverlayEl = document.getElementById('envelope-overlay');
@@ -5134,23 +5657,38 @@
       /* -----------------------------------------------------------------------
          14. KHỞI CHẠY ỨNG DỤNG
          ----------------------------------------------------------------------- */
-      window.onload = async function () {
+      let appBooted = false;
+      async function bootWeddingApp() {
+        if (appBooted) return;
+        appBooted = true;
         resizeCanvas();
         initFlakes();
         animateCanvas();
         initAlbumSliderEvents();
         initVideoEvents();
+        initSeoEvents();
         renderWishes();
         renderRoute();
+        primeAudioElement();
         tryAutoPlayOnGuestOpen();
         await hydrateFromIndexedDB();
         await syncFromCloudAPI();
         primeAudioElement();
-        ensureAllShowcaseVideosPlaying();
-        if (currentRoute.type !== 'admin' && !userPausedMusic && !isMusicPlaying) {
-          tryAutoPlayOnGuestOpen();
+        if (currentRoute.type !== 'admin' && !userPausedMusic && !isActuallyPlayingAudio()) {
+          if (hasUserInteracted) {
+            startMusic(false, { silent: true, fromGesture: true });
+          } else {
+            tryAutoPlayOnGuestOpen();
+          }
         }
-      };
+        setTimeout(() => ensureAllShowcaseVideosPlaying(), 500);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootWeddingApp);
+      } else {
+        bootWeddingApp();
+      }
     })();
   </script>
 
